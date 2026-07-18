@@ -6,11 +6,7 @@ import {
   Shield,
   Skull,
   AlertTriangle,
-  Zap,
-  Heart,
   ChevronRight,
-  Lock,
-  ScrollText,
 } from "lucide-react";
 
 export function StarterPage({ onStart }: { onStart: () => void }) {
@@ -141,27 +137,9 @@ export function StarterPage({ onStart }: { onStart: () => void }) {
             />
             <RuleCard
               variant="info"
-              icon={<Heart className="w-4 h-4" />}
+              icon={<Crown className="w-4 h-4" />}
               title="Burmese Only"
               text="You must speak in Burmese. The royal court does not understand English — any English in your message will be rejected and your affection will not increase."
-            />
-            <RuleCard
-              variant="tip"
-              icon={<Zap className="w-4 h-4" />}
-              title="No Direct Confession"
-              text={`Do not say "I love you" or any blunt confession. You must weave a story — describe feelings, scenes, moments, and let the emotion emerge naturally. Direct talk is rejected.`}
-            />
-            <RuleCard
-              variant="danger"
-              icon={<Lock className="w-4 h-4" />}
-              title="Paste Disabled"
-              text="Paste, drag-and-drop, autocomplete, and context menu are all blocked. You must type every character yourself with your own hand."
-            />
-            <RuleCard
-              variant="info"
-              icon={<ScrollText className="w-4 h-4" />}
-              title="Affection Must Reach 100"
-              text="Each message raises or lowers affection. Hard difficulty: the bar will not move easily. Expect 5–7 thoughtful, story-driven turns before the flag is revealed."
             />
           </div>
         </div>
@@ -201,7 +179,7 @@ export function StarterPage({ onStart }: { onStart: () => void }) {
   );
 }
 
-type RuleVariant = "danger" | "warning" | "info" | "tip";
+type RuleVariant = "danger" | "warning" | "info";
 
 function RuleCard({
   icon,
@@ -238,13 +216,6 @@ function RuleCard({
       fg: "#b8e6b8",
       iconBg: "rgba(46, 125, 50, 0.20)",
       title: "#b8e6b8",
-    },
-    tip: {
-      bg: "rgba(140, 30, 30, 0.10)",
-      border: "rgba(180, 60, 60, 0.30)",
-      fg: "#f5d0c8",
-      iconBg: "rgba(140, 30, 30, 0.20)",
-      title: "#f5d0c8",
     },
   };
   const c = palette[variant];

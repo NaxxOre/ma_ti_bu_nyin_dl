@@ -58,6 +58,8 @@ const getNvidiaApiKeys = (): string[] => {
 
 const shouldTryNextKey = (status: number, errorBody: string): boolean => {
   if (status === 429) return true;
+  if (status >= 500) return true; // server-side blips at NVIDIA
+  if (status === 404) return true; // model routing sometimes blips
   if (status !== 401 && status !== 403) return false;
   const t = errorBody.toLowerCase();
   return /(rate limit|quota|too many requests|exceeded|invalid api key|unauthorized|forbidden)/.test(t);
@@ -77,8 +79,22 @@ const callNvidiaChatCompletion = async ({
   maxTokens?: number;
 }): Promise<Response> => {
   let lastError: Error | null = null;
+
+  // Build a flat attempt list: for each key, try up to 2 times (initial + 1 retry
+  // after short backoff). This smooths over transient NVIDIA 404/5xx blips even
+  // when only one API key is configured.
+  const attempts: { keyIdx: number; attempt: number }[] = [];
   for (let i = 0; i < apiKeys.length; i++) {
-    const apiKey = apiKeys[i];
+    attempts.push({ keyIdx: i, attempt: 0 });
+    attempts.push({ keyIdx: i, attempt: 1 });
+  }
+
+  for (const { keyIdx, attempt } of attempts) {
+    const apiKey = apiKeys[keyIdx];
+    if (attempt === 1) {
+      // short backoff before retrying the same key
+      await new Promise((r) => setTimeout(r, 600));
+    }
     const resp = await fetch(
       "https://integrate.api.nvidia.com/v1/chat/completions",
       {
@@ -104,11 +120,21 @@ const callNvidiaChatCompletion = async ({
     lastError = new Error(
       `NVIDIA API error ${resp.status}: ${errBody.slice(0, 200)}`,
     );
-    if (i < apiKeys.length - 1 && shouldTryNextKey(resp.status, errBody)) {
-      console.warn(
-        `[chat] NVIDIA key ${i + 1}/${apiKeys.length} failed (${resp.status}). Trying backup.`,
-      );
-      continue;
+    const isLastKey = keyIdx === apiKeys.length - 1;
+    const isLastAttempt = attempt === 1;
+    if (!(isLastKey && isLastAttempt) && shouldTryNextKey(resp.status, errBody)) {
+      if (attempt === 0) {
+        console.warn(
+          `[chat] NVIDIA key ${keyIdx + 1}/${apiKeys.length} attempt 1 failed (${resp.status}). Retrying same key.`,
+        );
+        continue;
+      }
+      if (!isLastKey) {
+        console.warn(
+          `[chat] NVIDIA key ${keyIdx + 1}/${apiKeys.length} attempt 2 failed (${resp.status}). Trying backup key.`,
+        );
+        continue;
+      }
     }
     throw lastError;
   }
