@@ -1,6 +1,7 @@
 "use client";
 
 import { Crown, Heart, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import { CHARACTERS, CharacterId } from "@/lib/characters";
 
 export function SelectPage({
@@ -46,7 +47,8 @@ export function SelectPage({
         <h2
           className="text-gold-grad font-bold"
           style={{
-            fontFamily: "var(--font-noto-myanmar), 'Noto Serif Myanmar', serif",
+            fontFamily:
+              "var(--font-noto-myanmar), 'Noto Serif Myanmar', serif",
             fontSize: "1.75rem",
           }}
         >
@@ -126,16 +128,24 @@ function CharacterCard({
       {/* Portrait */}
       <div className="flex flex-col items-center gap-3 mt-2">
         <div
-          className="rounded-full overflow-hidden"
+          className="rounded-full overflow-hidden relative"
           style={{
-            width: 140,
-            height: 140,
+            width: 160,
+            height: 160,
             border: `2px solid ${accent}`,
             boxShadow: `0 0 30px ${accent}30`,
             background: "#0a0703",
           }}
-          dangerouslySetInnerHTML={{ __html: character.portraitSvg }}
-        />
+        >
+          <Image
+            src={character.portraitImage}
+            alt={character.nameEn}
+            fill
+            sizes="160px"
+            className="object-cover"
+            priority
+          />
+        </div>
 
         <div className="text-center">
           <h3
@@ -181,7 +191,7 @@ function CharacterCard({
               "var(--font-noto-myanmar), 'Noto Serif Myanmar', serif",
           }}
         >
-          "{character.taglineMy}"
+          “{character.taglineMy}”
         </p>
       </div>
 

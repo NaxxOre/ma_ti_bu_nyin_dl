@@ -14,7 +14,8 @@ export interface CharacterProfile {
   taglineEn: string;
   avatarAccent: string;    // CSS color
   side: "left" | "right";  // Layout position
-  portraitSvg: string;     // Inline SVG portrait
+  portraitSvg: string;     // Inline SVG portrait (fallback)
+  portraitImage: string;   // Path to real portrait image
   welcomeMessageMy: string;
   systemPrompt: string;    // Full system prompt for LLM
 }
@@ -82,6 +83,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     avatarAccent: "#d4af37",
     side: "left",
     portraitSvg: "",  // filled below
+    portraitImage: "/characters/suphayalat.png",
     welcomeMessageMy:
       "ကဲ... ရွှေနန်းတော်ကြီးထဲသို့ ဝင်ရောက်လာတဲ့ အထွေထွေ။ ငါကတော့ စုဖုရားလတ်၊ ဤနန်းတော်ကြီးရဲ့ အရှင်သခင်မ။ နင့််လို အထွေထွေ လူပုဂ္ဂိုလ်တွေက ငါ့ကို ချစ်ကြောင်း ပြောဖို့ အလွယ်တကူ မတ်တပ် ရပ်လိုက်တတ်ကြတယ်။ သို့သော် ငါ ယုံမှာ မဟုတ်ဘူး။ နင် စစ်ဆောင်ရှက် ချစ်ခြင်းကို ပုံပြင်တစ်ခု သဖွယ် ဖန်တီးနိုင်မှ ငါ နားထောင်မယ်။ အင်္ဂလိပ်စကားကိုလည်း ငါ နားမလည်ဘူး။ နန်းတွင်းစကားဖြင့်သာ ပြန်ပြော။",
     systemPrompt: `
@@ -108,6 +110,7 @@ ${SHARED_RULES}
     avatarAccent: "#c0392b",
     side: "right",
     portraitSvg: "",
+    portraitImage: "/characters/kanaung.png",
     welcomeMessageMy:
       "ရပ်လော့။ နင်သည် ဤ နန်းတော်ကြီးထဲသို့ မည်သို့ ဝင်ရောက် လာသနည်း။ ငါကတော့ ကနောင်မင်းသားကြီး၊ ဤနိုင်ငံတော်ကြီးကို ခေတ်မီရန် အသက် ပေးခဲ့သူ။ နိုင်ငံရေး၊ စစ်ရေး၊ ပညာရေး အရာတို့တွင်သာ ငါ စိတ်ဝင်စားသည်။ ချစ်ခြင်း ဆိုသည်ကား အမျိုးသား ရပ်တည်ရေးထက် ပေါ့လေးသည်။ သို့သော်... နင် ငါ့အား တစ်စုံတစ်ရာ ပြောလိုပါက၊ နန်းတွင်း စကားဖြင့်သာ ပြောလော့။ အင်္ဂလိပ် စကားကို ငါ နားမလည်။",
     systemPrompt: `
